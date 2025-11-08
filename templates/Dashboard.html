@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Dashboard.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>🌟 Smart Habit Tracker</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="welcome-section">
+            <h1>Welcome back, {{ username }}! 👋</h1>
+            <p class="motivational-text">Every small step you take today is building your better tomorrow.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+        </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>{{ total_habits }}</h3>
+                    <p>Active Habits</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3>{{ completed_today }}/{{ total_habits }}</h3>
+                    <p>Completed Today</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-content">
+                    <h3>{{ longest_streak }}</h3>
+                    <p>Longest Streak</p>
+                    </div>
+                    </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <h3>{{ total_completions }}</h3>
+                    <p>Total Completions</p>
+                    </div>
+                </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <h3>{{ weekly_completions }}</h3>
+                    <p>This Week</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Habit Form -->
+        <div class="card">
+            <h2>➕ Create New Habit</h2>
+            <form action="{{ url_for('create_habit') }}" method="POST" class="habit-form">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Habit Name (e.g., Morning Exercise)" required>
+                    <select name="category" required>
+                        <option value="General">General</option>
+                        <option value="Health">Health</option>
+                        <option value="Fitness">Fitness</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal Growth</option>
+                        <option value="Work">Work</option>
+                        <option value="Mindfulness">Mindfulness</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <textarea name="description" placeholder="Description (optional)" rows="2"></textarea>
+                </div>
+                <div class="form-row">
+                    <select name="frequency" required>
+                        <option value="Daily">Daily</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Custom">Custom</option>
+                    </select>
+                    <input type="color" name="color" value="#4CAF50" title="Choose a color">
+                    <button type="submit" class="btn-primary">Create Habit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Habits List -->
+        <div class="card">
+            <h2>Your Habits</h2>
+            {% if habits %}
+            <div class="habits-grid">
+                {% for habit in habits %}
+                <div class="habit-card" style="border-left: 4px solid {{ habit.color }};">
+                    <div class="habit-header">
+                        <h3>{{ habit.name }}</h3>
+                        <span class="habit-category">{{ habit.category }}</span>
+                    </div>
+                    {% if habit.description %}
+                    <p class="habit-description">{{ habit.description }}</p>
+                    {% endif %}
+                    <div class="habit-stats">
+                        <span class="stat-badge">🔥 {{ habit.get_current_streak() }} day streak</span>
+                        <span class="stat-badge">✅ {{ habit.get_total_completions() }} completions</span>
+                    </div>
+                    <div class="habit-actions">
+                        {% if habit.is_completed_today() %}
+                        <button class="btn-completed" disabled>✅ Completed Today</button>
+                        {% else %}
+                        <form action="{{ url_for('complete_habit', habit_id=habit.id) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-complete">✓ Complete Today</button>
+                        </form>
+                        {% endif %}
+                        <a href="{{ url_for('habit_stats', habit_id=habit.id) }}" class="btn-stats">📊 Stats</a>
+                        <button class="btn-edit" onclick="toggleEditForm({{ habit.id }})">✏️ Edit</button>
+                        <form action="{{ url_for('delete_habit', habit_id=habit.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this habit?');">
+                            <button type="submit" class="btn-delete">🗑️ Delete</button>
+                    </form>
+                    </div>
+                    <!-- Edit Form (Hidden by default) -->
+                    <div id="edit-form-{{ habit.id }}" class="edit-form" style="display: none;">
+                        <form action="{{ url_for('edit_habit', habit_id=habit.id) }}" method="POST">
+                            <input type="text" name="name" value="{{ habit.name }}" placeholder="Habit Name" required>
+                            <textarea name="description" placeholder="Description">{{ habit.description }}</textarea>
+                            <select name="category">
+                                <option value="General" {% if habit.category == 'General' %}selected{% endif %}>General</option>
+                                <option value="Health" {% if habit.category == 'Health' %}selected{% endif %}>Health</option>
+                                <option value="Fitness" {% if habit.category == 'Fitness' %}selected{% endif %}>Fitness</option>
+                                <option value="Study" {% if habit.category == 'Study' %}selected{% endif %}>Study</option>
+                                <option value="Personal" {% if habit.category == 'Personal' %}selected{% endif %}>Personal Growth</option>
+                                <option value="Work" {% if habit.category == 'Work' %}selected{% endif %}>Work</option>
+                                <option value="Mindfulness" {% if habit.category == 'Mindfulness' %}selected{% endif %}>Mindfulness</option>
+                            </select>
+                            <input type="color" name="color" value="{{ habit.color }}">
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save</button>
+                                <button type="button" class="btn-secondary" onclick="toggleEditForm({{ habit.id }})">Cancel</button>
+                            </div>
+                    </form>
+                    </div>
+                </div>
+                {% endfor %}
+                </div>
+                {% else %}
+            <p class="empty-state">You don't have any habits yet. Create your first habit above to get started! 🚀</p>
+            {% endif %}
+        </div>
+
+        <!-- Recent Activity -->
+        {% if recent_logs %}
+        <div class="card">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+                {% for log in recent_logs %}
+                <div class="activity-item">
+                    <span class="activity-icon">✅</span>
+                    <div class="activity-content">
+                        <strong>{{ log.habit.name }}</strong>
+                        <span class="activity-date">{{ log.completed_date.strftime('%B %d, %Y') }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Change Password -->
+        <div class="card">
+            <h2>Account Settings</h2>
+            <form action="{{ url_for('change_password') }}" method="POST" class="settings-form">
+                <h3>Change Password</h3>
+                <input type="password" name="current_password" placeholder="Current Password" required>
+                <input type="password" name="new_password" placeholder="New Password" required>
+                <button type="submit" class="btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Smart Habit Tracker. All rights reserved.</p>
+            </div>
+        </div>
+
+    <script>
+        function toggleEditForm(habitId) {
+            const form = document.getElementById('edit-form-' + habitId);
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+            } else {
+                form.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

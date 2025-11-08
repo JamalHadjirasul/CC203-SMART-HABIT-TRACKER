@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Smart Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Aboutpage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>🌟 Smart Habit Tracker</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            {% if 'username' in session %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('loginpage') }}">Log In</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="banner">
+        <h1>About Smart Habit Tracker</h1>
+        <p>Building Better Habits Through Technology</p>
+    </div>
+    
+    <div class="about-section">
+        <h2>Our Mission</h2>
+        <p>The Smart Habit Tracker System demonstrates how technology can help people improve their daily habits and self-discipline. We believe that small, consistent actions can lead to big positive changes in life - whether it's about health, study, fitness, or personal growth.</p>
+        <p>Our platform highlights how digital tools can be used for self-improvement, not just entertainment. We're committed to helping you build lasting habits that transform your life.</p>
+    </div>
+
+    <div class="benefits-section">
+        <h2>Key Benefits</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>🏗️ Builds Good Habits</h3>
+                <p>Track and maintain positive daily routines that become second nature over time.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>📈 Increases Productivity</h3>
+                <p>Stay focused and accomplish more through consistent habit tracking and accountability.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🔥 Motivates Users</h3>
+                <p>Visual progress tracking, streaks, and statistics keep you motivated every day.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>💪 Improves Self-Discipline</h3>
+                <p>Develop strong self-discipline through regular tracking and consistent action.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🧠 Promotes Mental Wellness</h3>
+                <p>Build healthy routines that support your mental health and overall well-being.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>✨ User-Friendly & Modern</h3>
+                <p>Enjoy a beautiful, intuitive interface designed for ease of use and engagement.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="values-section">
+        <h2>What We Stand For</h2>
+        <div class="values">
+            <div class="value-item">
+                <h3>Consistency Over Perfection</h3>
+                <p>We believe that small, consistent actions are more powerful than perfect but sporadic efforts.</p>
+            </div>
+            <div class="value-item">
+                <h3>Self-Improvement Through Technology</h3>
+                <p>We use digital tools to empower personal growth and positive change in people's lives.</p>
+            </div>
+            <div class="value-item">
+                <h3>Progress Over Perfection</h3>
+                <p>Every step forward counts. We celebrate progress, no matter how small.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="contact-section">
+        <h2>Get Started Today</h2>
+        <p>Ready to transform your life through better habits? Join thousands of users who are already building better habits with Smart Habit Tracker.</p>
+        <a href="{{ url_for('registerpage') }}" class="btn-primary">Create Free Account</a>
+    </div>
+    
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Smart Habit Tracker. All rights reserved.</p>
+            <p>Empowering individuals to build better habits and achieve their goals.</p>
+        </div>
+    </div>
+</body>
+</html>

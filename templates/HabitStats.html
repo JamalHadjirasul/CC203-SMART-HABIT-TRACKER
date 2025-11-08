@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ habit.name }} - Statistics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Dashboard.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>🌟 Smart Habit Tracker</div>
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="welcome-section">
+            <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+            <h1>{{ habit.name }} - Statistics</h1>
+            <p class="motivational-text">Track your progress and see how far you've come!</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="border-left: 4px solid {{ habit.color }};">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-content">
+                    <h3>{{ streak }}</h3>
+                    <p>Current Streak</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3>{{ total_completions }}</h3>
+                    <p>Total Completions</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <h3>{{ logs|length }}</h3>
+                    <p>Last 30 Days</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Recent Activity (Last 30 Days)</h2>
+            {% if logs %}
+            <div class="activity-list">
+                {% for log in logs %}
+                <div class="activity-item">
+                    <span class="activity-icon">✅</span>
+                    <div class="activity-content">
+                        <strong>{{ log.completed_date.strftime('%B %d, %Y') }}</strong>
+                        {% if log.notes %}
+                        <p class="activity-notes">{{ log.notes }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">No completions in the last 30 days. Start tracking today! 🚀</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Smart Habit Tracker. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
+

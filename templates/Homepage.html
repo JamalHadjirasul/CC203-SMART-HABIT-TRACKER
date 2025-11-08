@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Habit Tracker - Build Better Habits, Transform Your Life</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Homepage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>🌟 Smart Habit Tracker</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            <a href="{{ url_for('loginpage') }}">Log In</a>
+        </div>
+    </div>
+    
+    <div class="banner">
+        <h1>Build Better Habits, Transform Your Life</h1>
+        <p class="banner-subtitle">Small, consistent actions lead to big positive changes</p>
+        <a href="{{ url_for('registerpage') }}" class="btn btn-primary">Get Started Free</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" style="max-width:800px;margin:20px auto;padding:12px 16px;border-radius:8px;">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="features-section">
+        <h2>Why Choose Smart Habit Tracker?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Build Good Habits</h3>
+                <p>Track your daily routines and build positive habits that last a lifetime.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Increase Productivity</h3>
+                <p>Stay focused and accomplish more by maintaining consistent habits.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Stay Motivated</h3>
+                <p>Track your streaks and see your progress to stay motivated every day.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💪</div>
+                <h3>Improve Self-Discipline</h3>
+                <p>Develop self-discipline through consistent tracking and accountability.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Mental Wellness</h3>
+                <p>Promote mental wellness by building healthy daily routines.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>User-Friendly</h3>
+                <p>Modern, intuitive interface designed for ease of use and engagement.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="benefits-section">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Your Habits</h3>
+                <p>Add habits you want to build - whether it's health, study, fitness, or personal growth.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Track Daily</h3>
+                <p>Mark your habits as complete each day. Small actions, big results!</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>See Your Progress</h3>
+                <p>Watch your streaks grow and see statistics that show your improvement over time.</p>
+            </div>
+        </div>
+    </div>
+   
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Smart Habit Tracker. All rights reserved.</p>
+            <div class="office">
+                <h3>About</h3>
+                <p>Empowering individuals to build better habits and achieve their goals through technology.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

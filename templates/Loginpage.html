@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Styles/Loginpage.css')}}">
+</head>
+<body>
+    <div class="header">
+        <div>🌟 Smart Habit Tracker</div>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('aboutpage') }}">About</a>
+            {% if 'username' in session %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('loginpage') }}">Log In</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Welcome Back! 👋</h2>
+            <p class="subtitle">Continue your journey to better habits</p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form action="{{ url_for('login') }}" method="POST">
+                <input type="text" placeholder="Username" name="username" required>
+                <input type="password" placeholder="Password" name="password" required>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="register-link">
+                Don't have an account? <a href="{{ url_for('registerpage') }}">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Smart Habit Tracker. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
